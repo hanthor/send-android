@@ -1,7 +1,10 @@
 name: Android CI
 
 on:
+  # Branch pushes other than main are covered by their pull_request run, so a
+  # PR commit starts one Android CI run, not two (#112).
   push:
+    branches: [main]
   pull_request:
   workflow_dispatch:
 
